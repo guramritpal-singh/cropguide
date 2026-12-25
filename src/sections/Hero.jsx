@@ -5,10 +5,10 @@ export default function Hero() {
 
   return (
     <section id="top">
-      <div className="scene" aria-hidden="true" />
       <div className="hero">
         <h1>{t.hero.title}</h1>
       </div>
+      <div className="scene" aria-hidden="true" />
     </section>
   )
 }
