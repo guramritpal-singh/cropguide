@@ -2,7 +2,7 @@
 
 The public website of the **Crop Guide** (ਫ਼ਸਲ ਗਾਈਡ) Android app, with its privacy policy and account-deletion pages in English and Punjabi. Google Play requires the last two to be public.
 
-The website is one scrolling page, a React app built with Vite. The privacy and account-deletion pages are plain HTML and one CSS file: they are copied as they are into the build and need no JavaScript. Nothing is loaded from other hosts.
+The website is one scrolling page, a React app built with Vite, in Punjabi (the default) and English. The privacy and account-deletion pages are plain HTML and one CSS file: they are copied as they are into the build and need no JavaScript. Nothing is loaded from other hosts.
 
 ## Run it
 
@@ -19,7 +19,9 @@ npm run preview   # look at the built site
 
 | Path | What it is |
 | --- | --- |
-| `src/data/business.js` | All the words and details on the website, including `playUrl` |
+| `src/data/content/pa.js`, `en.js` | All the words of the website, Punjabi and English |
+| `src/data/business.js` | Details that are the same in both languages, including `playUrl` |
+| `src/language.jsx` | Picks the language: `?lang=pa` or `?lang=en`, then the visitor’s last choice, then Punjabi |
 | `src/sections/` | The one page, top to bottom: Hero, Features, How it works, About, Contact |
 | `src/components/` | Header, footer and the smaller pieces |
 | `src/hooks/useSections.js` | Marks the section in view in the header, and turns old `#/...` addresses into anchors |
@@ -36,7 +38,9 @@ The colours are written in both `src/styles.css` and `public/assets/site.css`; c
 
 **Screenshots:** put a file in `public/screens/` and set `screenshot` for that screen in `business.js`, for example `'screens/today.png'`. A screenshot must not show a real farmer's details.
 
-**Google Play:** when the app is published, set `playUrl` in `business.js`. Until then the site says "Coming to Google Play". Also change the sentence in the About section that says the app is not yet on Google Play (`src/sections/About.jsx`).
+**Google Play:** when the app is published, set `playUrl` in `business.js`. Until then the site says "Coming to Google Play". Also change the sentence in the About section that says the app is not yet on Google Play (`about.status` in both content files).
+
+**Languages:** change a sentence in both `pa.js` and `en.js`. `npm run check` (also part of `npm run build`) fails if the two do not have the same keys, or if the title, description and no-JavaScript text in `index.html` no longer match them.
 
 ## Before publishing
 
@@ -55,6 +59,7 @@ The paths in the header row mean the `index.html` in that folder, and `business.
 Checklist:
 
 - [ ] Replace every placeholder above.
+- [ ] Punjabi site text is machine-drafted and needs a native reader (`src/data/content/pa.js`, and the same words in `index.html`).
 - [ ] **The email inside the button link.** On both delete-account pages, one of the three `[[CONTACT EMAIL]]` is inside `href="mailto:[[CONTACT EMAIL]]?subject=..."`. It is not highlighted on the page, so do not miss it. Then tap the button on a phone and check the address, subject and message. Tap "Email us" in the website's Contact section too.
 - [ ] The operator name should match the developer name shown on the Google Play listing, or the listing should make the link clear.
 - [ ] Confirm how long backups are really kept, and write that.

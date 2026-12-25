@@ -16,7 +16,7 @@ body {
 }
 
 :lang(pa) {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Gurmukhi", "Raavi", sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Gurmukhi", "Raavi", "Nirmala UI", sans-serif;
 }
 
 body:lang(pa) { font-size: 18px; line-height: 1.75; }

@@ -1,24 +1,25 @@
 import Logo from './Logo.jsx'
-import { legalLinks, links } from '../data/business.js'
+import { sections } from '../data/business.js'
+import { useLanguage } from '../language.jsx'
+import { legalPath } from './legalPath.js'
 
 export default function Footer() {
+  const { lang, t } = useLanguage()
+
   return (
     <footer className="footer">
       <div className="footer-grid">
         <Logo />
-        <nav aria-label="Footer">
-          {links.map(({ id, title }) => (
+        <nav aria-label={t.footer.navLabel}>
+          {sections.map((id) => (
             <a key={id} href={`#${id}`}>
-              {title}
+              {t.nav[id]}
             </a>
           ))}
         </nav>
-        <nav aria-label="Privacy and account">
-          {legalLinks.map(({ href, title, lang }) => (
-            <a key={href} href={href} lang={lang} hrefLang={lang}>
-              {title}
-            </a>
-          ))}
+        <nav aria-label={t.footer.legalLabel}>
+          <a href={legalPath(lang, 'privacy')}>{t.footer.privacy}</a>
+          <a href={legalPath(lang, 'delete-account')}>{t.footer.deleteAccount}</a>
         </nav>
       </div>
       <div id="page-end" />

@@ -10,7 +10,7 @@
 html { scroll-behavior: smooth; }
 [id] { scroll-margin-top: var(--header); }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 1.05rem/1.55 system-ui, "Segoe UI", "Noto Sans Gurmukhi", "Raavi", Helvetica, Arial, sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1.05rem/1.55 system-ui, "Segoe UI", "Noto Sans Gurmukhi", "Raavi", "Nirmala UI", Helvetica, Arial, sans-serif; }
 a { color: inherit; }
 h1, h2, h3 { line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 .6rem; }
 h1 { font-size: clamp(3rem, 9vw, 8.5rem); line-height: .92; letter-spacing: -0.05em; }
@@ -25,11 +25,15 @@ main:focus { outline: none; }
 .header { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: var(--header); padding: 0 var(--pad); background: var(--bg); border-bottom: 1px solid #dde0d6; }
 .logo { display: flex; flex: none; align-items: center; gap: .6rem; font-weight: 800; line-height: 1.1; text-decoration: none; }
 .logo img { width: 42px; height: 42px; border-radius: 8px; }
-.nav { display: flex; gap: .25rem; min-width: 0; overflow-x: auto; white-space: nowrap; position: relative; scrollbar-width: none; }
+.wordmark { display: flex; flex-direction: column; }
+.nav { display: flex; gap: .25rem; min-width: 0; margin-left: auto; overflow-x: auto; white-space: nowrap; position: relative; scrollbar-width: none; }
 .nav a { padding: .6rem .6rem; text-decoration: none; }
 .nav a:focus-visible { outline-offset: -3px; }
 .nav a[aria-current="true"] { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent-dark); text-decoration-thickness: 3px; text-underline-offset: 8px; }
 .header > .btn { flex: none; padding: .6rem 1.2rem; font-size: .8rem; }
+.lang-switch { display: flex; flex: none; border: 1.5px solid var(--ink); border-radius: 99px; padding: 2px; }
+.lang-switch button { font: inherit; font-size: .85rem; line-height: 1.5; color: var(--ink); background: transparent; border: 0; border-radius: 99px; padding: .25rem .65rem; cursor: pointer; }
+.lang-switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .btn { display: inline-block; background: var(--ink); color: var(--bg); border: 0; border-radius: 99px; padding: .9rem 2rem; font: inherit; font-size: .9rem; text-transform: uppercase; text-decoration: none; cursor: pointer; }
 .btn:hover { background: #2e5a40; }
 .soon { display: inline-block; margin: 0; border: 1.5px solid var(--accent-dark); color: var(--accent-dark); border-radius: 99px; padding: .7rem 1.4rem; font-weight: 600; }
@@ -68,15 +72,26 @@ main:focus { outline: none; }
 /* Facts still missing. Meant to be impossible to miss. */
 mark.todo { background: #ffd84d; color: #1c1c1c; border: 2px dashed #8a3b00; border-radius: 4px; padding: 0 .25em; font-weight: 700; overflow-wrap: anywhere; }
 
+/* The header button goes first, so that the links and the language switch have room. */
+@media (max-width: 960px) { .header > .btn { display: none; } }
 @media (max-width: 800px) {
   .hero, .footer-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
   :root { --header: 3.75rem; }
   .header { gap: .5rem; padding: 0 .75rem; }
-  .header > .btn { display: none; }
   .header .logo { gap: .4rem; font-size: .8rem; }
   .header .logo img { width: 32px; height: 32px; }
   .nav { gap: 0; font-size: .95rem; }
 }
+/* On a phone only the icon shows; the names stay for screen readers. */
+@media (max-width: 500px) {
+  .header { gap: .4rem; padding: 0 .6rem; }
+  .header .wordmark { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .lang-switch button { font-size: .8rem; padding: .25rem .5rem; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Gurmukhi has marks above and below the line: no tight line height or letter spacing. */
+h1:lang(pa), h2:lang(pa), h3:lang(pa), h4:lang(pa) { letter-spacing: 0; line-height: 1.35; }
+.hero h1:lang(pa) { font-size: clamp(2.6rem, 6.5vw, 6rem); line-height: 1.25; }

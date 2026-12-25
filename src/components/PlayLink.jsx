@@ -1,11 +1,14 @@
 import { business } from '../data/business.js'
+import { useLanguage } from '../language.jsx'
 
 export default function PlayLink() {
+  const { t } = useLanguage()
+
   return business.playUrl ? (
     <a className="btn" href={business.playUrl}>
-      Get it on Google Play
+      {t.play.get}
     </a>
   ) : (
-    <p className="soon">Coming to Google Play</p>
+    <p className="soon">{t.play.soon}</p>
   )
 }
