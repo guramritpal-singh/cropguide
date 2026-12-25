@@ -48,7 +48,6 @@ Missing facts are written as `[[...]]` and shown highlighted. Do not publish unt
 
 | Placeholder | `business.js` | `public/privacy/` | `public/pa/privacy/` | `public/delete-account/` | `public/pa/delete-account/` | Total |
 | --- | --- | --- | --- | --- | --- | --- |
-| `[[BACKUP RETENTION — confirm]]` | 0 | 0 | 0 | 1 | 1 | 2 |
 
 The paths in the header row mean the `index.html` in that folder, and `business.js` is `src/data/business.js`.
 
