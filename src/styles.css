@@ -39,10 +39,10 @@ main:focus { outline: none; }
 .btn { display: inline-block; background: var(--ink); color: var(--bg); border: 0; border-radius: 99px; padding: .9rem 2rem; font: inherit; font-size: .9rem; text-transform: uppercase; text-decoration: none; cursor: pointer; }
 .btn:hover { background: #2e5a40; }
 .soon { display: inline-block; margin: 0; border: 1.5px solid var(--accent-dark); color: var(--accent-dark); border-radius: 99px; padding: .7rem 1.4rem; font-weight: 600; }
-.actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
 /* The tagline is sized from the width it has (cqi), to fit one row from 700px up. */
-.hero { container-type: inline-size; padding: 1.5rem var(--pad) 0; }
-.hero h1 { margin: 0 0 1rem; font-size: clamp(2rem, 9cqi, 2.75rem); line-height: 1.1; letter-spacing: -0.04em; text-wrap: balance; }
+.hero { container-type: inline-size; padding: clamp(1.5rem, 3vw, 2.5rem) var(--pad) 0; }
+#top + .section { padding-top: clamp(2.5rem, 4vw, 3.5rem); }
+.hero h1 { margin: 0; font-size: clamp(2rem, 9cqi, 2.75rem); line-height: 1.1; letter-spacing: -0.04em; text-wrap: balance; }
 /* A drawn field with a low sun, until there is a photograph to use. */
 .scene { height: clamp(170px, 32vw, 380px); margin: 1rem var(--pad) 0; border-radius: 18px; background: radial-gradient(circle at 78% 34%, var(--accent) 0 clamp(2rem, 6vw, 3.5rem), transparent calc(clamp(2rem, 6vw, 3.5rem) + 1px)), linear-gradient(to bottom, transparent 58%, var(--ink) 58%), #e6e9da; position: relative; overflow: hidden; }
 .scene::after { content: ""; position: absolute; inset: 66% 0 0; background: repeating-linear-gradient(100deg, transparent 0 34px, rgb(217 164 0 / .45) 34px 40px); }
@@ -105,9 +105,6 @@ mark.todo { background: #ffd84d; color: #1c1c1c; border: 2px dashed #8a3b00; bor
   .header { gap: .4rem; padding: 0 .6rem; }
   .header .wordmark { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .lang-switch button { font-size: .8rem; padding: .25rem .5rem; }
-  /* Keeps the two calls to action on one row. */
-  .actions { gap: .5rem; }
-  .actions .btn, .actions .soon { padding: .65rem .8rem; font-size: .8rem; }
 }
 @media (prefers-reduced-motion: reduce) { html, .screens { scroll-behavior: auto; } }
 
