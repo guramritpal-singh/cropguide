@@ -1,14 +1,8 @@
-import { business } from '../data/business.js'
-import { useLanguage } from '../language.jsx'
+import { useNames } from './useNames.js'
 
 // Both names always show, the one in the chosen language first.
 export default function Logo() {
-  const { lang } = useLanguage()
-  const names = [
-    ['en', business.name],
-    ['pa', business.punjabiName],
-  ]
-  if (lang === 'pa') names.reverse()
+  const names = useNames()
 
   return (
     <a className="logo" href="#top">
