@@ -16,7 +16,7 @@ export default function ScreenGrid() {
               }}
             />
           )}
-          <h2 className="card-title">{title}</h2>
+          <h4 className="card-title">{title}</h4>
           <p>{text}</p>
         </article>
       ))}

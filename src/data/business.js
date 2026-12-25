@@ -12,23 +12,15 @@ export const business = {
   playUrl: '',
 }
 
-export const tagline = 'A crop calendar and advice app for farmers in Punjab, India.'
-
 export const pauNote =
   'Advice in Crop Guide takes Punjab Agricultural University (PAU) recommendations as its source. ' +
   'The crop dates are a draft and have not yet been checked by PAU.'
 
 export const hero = {
   title: ['Know what', 'your crop', 'needs today'],
-  text: 'Crop Guide is for farmers in Punjab, India. It plans your season from the day you sow and tells you what to do and when, in Punjabi or English, on your Android phone.',
+  // Follows "Crop Guide (ਫ਼ਸਲ ਗਾਈਡ)" in the hero.
+  text: 'is a crop calendar and advice app for farmers in Punjab, India. It plans your season from the day you sow and tells you what to do and when, in Punjabi or English, on your Android phone.',
 }
-
-export const benefits = [
-  { title: 'Today’s work first', text: 'Open the app and see what is overdue, due now and coming up for each crop. Mark each task done or skipped.' },
-  { title: 'A calendar from your sowing date', text: 'Enter the day the seed went into the ground and the app plans the season’s tasks.' },
-  { title: 'Punjabi or English', text: 'Read the whole app in the language you prefer, and switch at any time.' },
-  { title: 'Works without a network', text: 'What the app has loaded stays on your phone. Tasks you mark are sent when the connection returns. Some things, such as asking a question, need a connection.' },
-]
 
 export const steps = [
   ['Get an account from us', 'There is no self sign-up. Ask us, and an administrator creates your account.'],
@@ -63,15 +55,15 @@ export const screens = [
   { title: 'Notifications', text: 'An inbox of reminders, alerts and answers.', screenshot: '', colors: ['#7a5a00', '#f4f5f0'] },
 ]
 
+// The sections of the page, in order. Each id is also the anchor in the address.
 export const links = [
-  { path: '/', title: 'Home' },
-  { path: '/features', title: 'Features' },
-  { path: '/how-it-works', title: 'How it works' },
-  { path: '/about', title: 'About' },
-  { path: '/contact', title: 'Contact' },
+  { id: 'features', title: 'Features' },
+  { id: 'how-it-works', title: 'How it works' },
+  { id: 'about', title: 'About' },
+  { id: 'contact', title: 'Contact' },
 ]
 
-// Static pages in public/, not routes of this app.
+// Static pages in public/, not parts of this page.
 export const legalLinks = [
   { href: './privacy/', title: 'Privacy policy' },
   { href: './delete-account/', title: 'Delete your account' },

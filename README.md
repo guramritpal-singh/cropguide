@@ -2,7 +2,7 @@
 
 The public website of the **Crop Guide** (ਫ਼ਸਲ ਗਾਈਡ) Android app, with its privacy policy and account-deletion pages in English and Punjabi. Google Play requires the last two to be public.
 
-The website is a React app built with Vite. The privacy and account-deletion pages are plain HTML and one CSS file: they are copied as they are into the build and need no JavaScript. Nothing is loaded from other hosts.
+The website is one scrolling page, a React app built with Vite. The privacy and account-deletion pages are plain HTML and one CSS file: they are copied as they are into the build and need no JavaScript. Nothing is loaded from other hosts.
 
 ## Run it
 
@@ -20,7 +20,9 @@ npm run preview   # look at the built site
 | Path | What it is |
 | --- | --- |
 | `src/data/business.js` | All the words and details on the website, including `playUrl` |
-| `src/pages/`, `src/components/` | Layout of the website (Home, Features, How it works, About, Contact) |
+| `src/sections/` | The one page, top to bottom: Hero, Features, How it works, About, Contact |
+| `src/components/` | Header, footer and the smaller pieces |
+| `src/hooks/useSections.js` | Marks the section in view in the header, and turns old `#/...` addresses into anchors |
 | `src/styles.css` | Styles of the website |
 | `public/privacy/`, `public/pa/privacy/` | Privacy policy (English, Punjabi) |
 | `public/delete-account/`, `public/pa/delete-account/` | Delete your account (English, Punjabi) |
@@ -34,7 +36,7 @@ The colours are written in both `src/styles.css` and `public/assets/site.css`; c
 
 **Screenshots:** put a file in `public/screens/` and set `screenshot` for that screen in `business.js`, for example `'screens/today.png'`. A screenshot must not show a real farmer's details.
 
-**Google Play:** when the app is published, set `playUrl` in `business.js`. Until then the site says "Coming to Google Play". Also change the sentence on the About page that says the app is not yet on Google Play (`src/pages/About.jsx`).
+**Google Play:** when the app is published, set `playUrl` in `business.js`. Until then the site says "Coming to Google Play". Also change the sentence in the About section that says the app is not yet on Google Play (`src/sections/About.jsx`).
 
 ## Before publishing
 
@@ -53,13 +55,13 @@ The paths in the header row mean the `index.html` in that folder, and `business.
 Checklist:
 
 - [ ] Replace every placeholder above.
-- [ ] **The email inside the button link.** On both delete-account pages, one of the three `[[CONTACT EMAIL]]` is inside `href="mailto:[[CONTACT EMAIL]]?subject=..."`. It is not highlighted on the page, so do not miss it. Then tap the button on a phone and check the address, subject and message. Tap "Email us" on the website's Contact page too.
+- [ ] **The email inside the button link.** On both delete-account pages, one of the three `[[CONTACT EMAIL]]` is inside `href="mailto:[[CONTACT EMAIL]]?subject=..."`. It is not highlighted on the page, so do not miss it. Then tap the button on a phone and check the address, subject and message. Tap "Email us" in the website's Contact section too.
 - [ ] The operator name should match the developer name shown on the Google Play listing, or the listing should make the link clear.
 - [ ] Confirm how long backups are really kept, and write that.
 - [ ] Confirm what the privacy pages say about retention: account, farm data, records and questions are kept until the account is deleted, and it is deleted within 30 days of a request. Check also what the server really does when a farmer deletes a crop in the app.
 - [ ] Check that the facts on the pages and the website still match the app and the server. Phone notifications, for one, have not yet been tried with a real Firebase project.
 - [ ] Confirm with the backend that deleting an account really removes everything the delete page lists (fields, crops, records, photos on disk, questions, notifications) before promising it publicly.
-- [ ] The website and About page say the crop dates are a draft not yet checked by PAU. Change that only when PAU has checked them. Do not use PAU's name or logo to suggest approval.
+- [ ] The About section says the crop dates are a draft not yet checked by PAU. Change that only when PAU has checked them. Do not use PAU's name or logo to suggest approval.
 - [ ] Have a native Punjabi reader check the Punjabi pages. The Punjabi text is machine-drafted.
 - [ ] Have someone qualified read all the text. It is not legal advice.
 - [ ] Run `npm run build`, then search `src/` and `public/` for `[[`. The only matches left should be the code that detects a placeholder (`src/components/Fill.jsx`) and the comment about it in `business.js`.
