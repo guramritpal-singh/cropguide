@@ -14,6 +14,7 @@ export default {
   play: { get: 'Get it on Google Play', soon: 'Coming to Google Play' },
   hero: {
     title: 'Know what your crop needs today',
+    introducing: 'Introducing',
   },
   features: {
     title: 'Features',

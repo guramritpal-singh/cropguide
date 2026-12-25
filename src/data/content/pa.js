@@ -15,6 +15,7 @@ export default {
   play: { get: 'Google Play ਤੋਂ ਲਓ', soon: 'ਜਲਦੀ ਹੀ Google Play ਉੱਤੇ' },
   hero: {
     title: 'ਜਾਣੋ ਅੱਜ ਤੁਹਾਡੀ ਫ਼ਸਲ ਨੂੰ ਕੀ ਚਾਹੀਦਾ ਹੈ',
+    introducing: 'ਪੇਸ਼ ਹੈ',
   },
   features: {
     title: 'ਖ਼ੂਬੀਆਂ',
