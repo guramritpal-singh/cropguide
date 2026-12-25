@@ -23,8 +23,6 @@ export default function About() {
           <h3>{t.about.whoTitle}</h3>
           <p>
             <Fill value={business.operator} />
-            <br />
-            <Fill value={business.address} />
           </p>
         </div>
       </div>
