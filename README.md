@@ -1,46 +1,69 @@
-# Crop Guide public pages
+# Crop Guide website
 
-The privacy policy and account-deletion page for the **Crop Guide** (ਫ਼ਸਲ ਗਾਈਡ) Android app, in English and Punjabi. Google Play requires both to be public.
+The public website of the **Crop Guide** (ਫ਼ਸਲ ਗਾਈਡ) Android app, with its privacy policy and account-deletion pages in English and Punjabi. Google Play requires the last two to be public.
 
-It is a static site: plain HTML and one CSS file. No JavaScript, no build step, nothing loaded from other hosts.
+The website is a React app built with Vite. The privacy and account-deletion pages are plain HTML and one CSS file: they are copied as they are into the build and need no JavaScript. Nothing is loaded from other hosts.
 
-## Folder map
+## Run it
+
+Needs Node 20.19 or newer (or 22.12 or newer).
+
+```sh
+npm install
+npm run dev       # work on it
+npm run build     # makes the site in dist/
+npm run preview   # look at the built site
+```
+
+## Where the content lives
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Landing page with links to the four pages |
-| `privacy/index.html` | Privacy policy (English) |
-| `pa/privacy/index.html` | Privacy policy (Punjabi) |
-| `delete-account/index.html` | Delete your account (English) |
-| `pa/delete-account/index.html` | Delete your account (Punjabi) |
-| `404.html` | "Page not found", in both languages. Its styles are inside the file, because a relative stylesheet path does not work for a missing address in a sub-folder |
-| `assets/site.css` | The stylesheet |
-| `assets/icon.png` | App icon |
-| `.nojekyll` | Tells GitHub Pages to serve the files as they are (not needed on Cloudflare) |
+| `src/data/business.js` | All the words and details on the website, including `playUrl` |
+| `src/pages/`, `src/components/` | Layout of the website (Home, Features, How it works, About, Contact) |
+| `src/styles.css` | Styles of the website |
+| `public/privacy/`, `public/pa/privacy/` | Privacy policy (English, Punjabi) |
+| `public/delete-account/`, `public/pa/delete-account/` | Delete your account (English, Punjabi) |
+| `public/assets/site.css` | Stylesheet of those four pages |
+| `public/assets/icon.png` | App icon, used everywhere |
+| `public/404.html` | "Page not found", in both languages, with its styles inside |
+| `public/.nojekyll` | Tells GitHub Pages to serve the files as they are |
+| `index.html` | Title, description, and the text shown without JavaScript |
+
+The colours are written in both `src/styles.css` and `public/assets/site.css`; change both.
+
+**Screenshots:** put a file in `public/screens/` and set `screenshot` for that screen in `business.js`, for example `'screens/today.png'`. A screenshot must not show a real farmer's details.
+
+**Google Play:** when the app is published, set `playUrl` in `business.js`. Until then the site says "Coming to Google Play". Also change the sentence on the About page that says the app is not yet on Google Play (`src/pages/About.jsx`).
 
 ## Before publishing
 
-Missing facts are written as `[[...]]` and shown highlighted on the pages. Do not publish until every one is replaced. When you replace one, also remove the `<mark class="todo">` and `</mark>` around it.
+Missing facts are written as `[[...]]` and shown highlighted. Do not publish until every one is replaced. On the four static pages, also remove the `<mark class="todo">` and `</mark>` around each one you replace; the website does that by itself.
 
-| Placeholder | `privacy/index.html` | `pa/privacy/index.html` | `delete-account/index.html` | `pa/delete-account/index.html` | Total |
-| --- | --- | --- | --- | --- | --- |
-| `[[OPERATOR NAME]]` | 2 | 2 | 1 | 1 | 6 |
-| `[[CONTACT EMAIL]]` | 2 | 2 | 3 | 3 | 10 |
-| `[[POSTAL ADDRESS]]` | 2 | 2 | 0 | 0 | 4 |
-| `[[SERVER LOCATION]]` | 1 | 1 | 0 | 0 | 2 |
-| `[[EFFECTIVE DATE]]` | 1 | 1 | 0 | 0 | 2 |
-| `[[BACKUP RETENTION — confirm]]` | 0 | 0 | 1 | 1 | 2 |
+| Placeholder | `business.js` | `public/privacy/` | `public/pa/privacy/` | `public/delete-account/` | `public/pa/delete-account/` | Total |
+| --- | --- | --- | --- | --- | --- | --- |
+| `[[OPERATOR NAME]]` | 1 | 2 | 2 | 1 | 1 | 7 |
+| `[[CONTACT EMAIL]]` | 1 | 2 | 2 | 3 | 3 | 11 |
+| `[[POSTAL ADDRESS]]` | 1 | 2 | 2 | 0 | 0 | 5 |
+| `[[SERVER LOCATION]]` | 0 | 1 | 1 | 0 | 0 | 2 |
+| `[[EFFECTIVE DATE]]` | 0 | 1 | 1 | 0 | 0 | 2 |
+| `[[BACKUP RETENTION — confirm]]` | 0 | 0 | 0 | 1 | 1 | 2 |
+
+The paths in the header row mean the `index.html` in that folder, and `business.js` is `src/data/business.js`.
 
 Checklist:
 
 - [ ] Replace every placeholder above.
-- [ ] **The email inside the button link.** On both delete-account pages, one of the three `[[CONTACT EMAIL]]` is inside `href="mailto:[[CONTACT EMAIL]]?subject=..."`. It is not highlighted on the page, so do not miss it. Then tap the button on a phone and check the address, subject and message.
+- [ ] **The email inside the button link.** On both delete-account pages, one of the three `[[CONTACT EMAIL]]` is inside `href="mailto:[[CONTACT EMAIL]]?subject=..."`. It is not highlighted on the page, so do not miss it. Then tap the button on a phone and check the address, subject and message. Tap "Email us" on the website's Contact page too.
+- [ ] The operator name should match the developer name shown on the Google Play listing, or the listing should make the link clear.
 - [ ] Confirm how long backups are really kept, and write that.
-- [ ] Check that the facts on the pages still match the app and the server.
+- [ ] Confirm what the privacy pages say about retention: account, farm data, records and questions are kept until the account is deleted, and it is deleted within 30 days of a request. Check also what the server really does when a farmer deletes a crop in the app.
+- [ ] Check that the facts on the pages and the website still match the app and the server. Phone notifications, for one, have not yet been tried with a real Firebase project.
 - [ ] Confirm with the backend that deleting an account really removes everything the delete page lists (fields, crops, records, photos on disk, questions, notifications) before promising it publicly.
+- [ ] The website and About page say the crop dates are a draft not yet checked by PAU. Change that only when PAU has checked them. Do not use PAU's name or logo to suggest approval.
 - [ ] Have a native Punjabi reader check the Punjabi pages. The Punjabi text is machine-drafted.
 - [ ] Have someone qualified read all the text. It is not legal advice.
-- [ ] Search the folder for `[[` and confirm that only this README matches.
+- [ ] Run `npm run build`, then search `src/` and `public/` for `[[`. The only matches left should be the code that detects a placeholder (`src/components/Fill.jsx`) and the comment about it in `business.js`.
 
 ## Publish on Cloudflare Pages (recommended)
 
@@ -48,27 +71,30 @@ The domain is registered at Cloudflare, so this is the simplest way. The names o
 
 1. In the Cloudflare dashboard: **Workers & Pages → Create → Pages**.
 2. Choose one:
-   - **Connect to Git:** pick the GitHub repository that holds this folder. It may be private. Framework preset: none. Build command: empty. Build output directory: the repository root (`/`).
-   - **Direct upload:** upload this folder. There is nothing to build. Upload a copy without the `.git` folder.
+   - **Connect to Git:** pick the GitHub repository that holds this folder. It may be private. Build command: `npm run build`. Build output directory: `dist`. If the build fails on the Node version, add the environment variable `NODE_VERSION` = `22`.
+   - **Direct upload:** run `npm run build` and upload the `dist` folder.
 3. Deploy, and check the `*.pages.dev` address it gives you.
-4. In the project, open **Custom domains** and add a subdomain such as `privacy.<domain>`. Cloudflare creates the DNS record and the certificate.
+4. In the project, open **Custom domains** and add your domain. Cloudflare creates the DNS record and the certificate.
 
 Two things to know:
 
-- Every file you publish is public, including this README, even if the repository is private.
-- Cloudflare can change pages as it serves them. Turn **Email Address Obfuscation** off for the domain (it rewrites email addresses and adds a script), and do not turn on Web Analytics for this site: the pages are meant to have no scripts and no trackers.
+- Everything in `dist` is public.
+- Cloudflare can change pages as it serves them. Turn **Email Address Obfuscation** off for the domain (it rewrites email addresses and adds a script), and do not turn on Web Analytics for this site: the pages are meant to have no trackers, and the privacy and deletion pages no scripts.
 
 ## Publish on GitHub Pages (alternative)
 
-1. Create a **public** repository and push this folder to its `main` branch.
-2. In the repository: **Settings → Pages → Build and deployment → Deploy from a branch**, branch `main`, folder `/ (root)`. Save.
-3. Wait for the site address to appear on that page. It is usually `https://<user>.github.io/<repo-name>/`.
+Nothing publishes by itself: there is no workflow in this repository.
+
+1. Create a **public** repository and run `npm run build`.
+2. Push the **contents** of `dist` (including `.nojekyll`) to a branch named `gh-pages`.
+3. In the repository: **Settings → Pages → Build and deployment → Deploy from a branch**, branch `gh-pages`, folder `/ (root)`. Save.
+4. The address is usually `https://<user>.github.io/<repo-name>/`.
 
 ### Custom domain (optional)
 
-1. Enter the domain under **Settings → Pages → Custom domain**. GitHub adds a `CNAME` file to the repository (pull it before your next push).
+1. Add a file `public/CNAME` containing only the domain, so that each build keeps it, and enter the same domain under **Settings → Pages → Custom domain**.
 2. In Cloudflare DNS:
-   - for a subdomain such as `privacy.<domain>`, add a `CNAME` record pointing to `<user>.github.io`;
+   - for a subdomain, add a `CNAME` record pointing to `<user>.github.io`;
    - for an apex domain, add the `A` / `AAAA` records that GitHub documents.
 3. Set the record to **DNS only** (grey cloud) until GitHub has issued its certificate.
 4. When GitHub has checked the domain, tick **Enforce HTTPS**.
@@ -77,9 +103,10 @@ Follow GitHub's current documentation ("Configuring a custom domain for your Git
 
 ## URLs for Play Console
 
-Open both in a private browser window first.
+Open each in a private browser window first.
 
-- Privacy policy URL: `https://privacy.<domain>/privacy/`
-- Account deletion URL: `https://privacy.<domain>/delete-account/`
+- Privacy policy: `https://<domain>/privacy/`
+- Account deletion: `https://<domain>/delete-account/`
+- Website: `https://<domain>/`
 
-If you publish on GitHub Pages without a custom domain, use your `github.io` address with the same `/privacy/` and `/delete-account/` endings.
+If you publish on GitHub Pages without a custom domain, use your `github.io` address with the same endings.
