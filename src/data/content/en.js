@@ -13,9 +13,7 @@ export default {
   nav: { features: 'Features', 'how-it-works': 'How it works', about: 'About', contact: 'Contact' },
   play: { get: 'Get it on Google Play', soon: 'Coming to Google Play' },
   hero: {
-    title: ['Know what', 'your crop', 'needs today'],
-    // Follows "Crop Guide (ਫ਼ਸਲ ਗਾਈਡ)".
-    text: 'is a crop calendar and advice app for farmers in Punjab, India. It plans your season from the day you sow and tells you what to do and when, in Punjabi or English, on your Android phone.',
+    title: 'Know what your crop needs today',
     ask: 'Ask for an account',
   },
   features: {

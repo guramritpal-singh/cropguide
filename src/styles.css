@@ -4,7 +4,9 @@
   --accent: #d9a400; /* decoration, and text on the dark green */
   --accent-dark: #7a5a00; /* amber for text and focus rings on light backgrounds */
   --card: #ffffff;
-  --pad: clamp(1rem, 3vw, 2.5rem);
+  /* Side padding. Past 77.5rem of content it grows, so the content stays centred while
+     backgrounds run edge to edge. For full-width elements only: 100% is their parent. */
+  --pad: max(clamp(1rem, 3vw, 2.5rem), (100% - 77.5rem) / 2);
   --header: 4.5rem; /* height of the sticky header */
 }
 html { scroll-behavior: smooth; }
@@ -38,11 +40,11 @@ main:focus { outline: none; }
 .btn:hover { background: #2e5a40; }
 .soon { display: inline-block; margin: 0; border: 1.5px solid var(--accent-dark); color: var(--accent-dark); border-radius: 99px; padding: .7rem 1.4rem; font-weight: 600; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
-.hero { display: grid; grid-template-columns: 1fr minmax(0, 24rem); align-items: end; gap: 2rem; padding: 2rem var(--pad); }
-.hero h1 { margin: 0; font-size: clamp(3rem, 8vw, 7rem); }
-.hero h1 span { display: block; }
+/* The tagline is sized from the width it has (cqi), to fit one row from 700px up. */
+.hero { container-type: inline-size; padding: 1.5rem var(--pad) 0; }
+.hero h1 { margin: 0 0 1rem; font-size: clamp(2rem, 9cqi, 2.75rem); line-height: 1.1; letter-spacing: -0.04em; text-wrap: balance; }
 /* A drawn field with a low sun, until there is a photograph to use. */
-.scene { height: clamp(160px, 22vw, 340px); margin: 0 var(--pad); border-radius: 18px; background: radial-gradient(circle at 78% 34%, var(--accent) 0 3.5rem, transparent calc(3.5rem + 1px)), linear-gradient(to bottom, transparent 58%, var(--ink) 58%), #e6e9da; position: relative; overflow: hidden; }
+.scene { height: clamp(170px, 32vw, 380px); margin: 1rem var(--pad) 0; border-radius: 18px; background: radial-gradient(circle at 78% 34%, var(--accent) 0 clamp(2rem, 6vw, 3.5rem), transparent calc(clamp(2rem, 6vw, 3.5rem) + 1px)), linear-gradient(to bottom, transparent 58%, var(--ink) 58%), #e6e9da; position: relative; overflow: hidden; }
 .scene::after { content: ""; position: absolute; inset: 66% 0 0; background: repeating-linear-gradient(100deg, transparent 0 34px, rgb(217 164 0 / .45) 34px 40px); }
 
 .section { padding: clamp(3rem, 7vw, 6rem) var(--pad); }
@@ -75,7 +77,7 @@ mark.todo { background: #ffd84d; color: #1c1c1c; border: 2px dashed #8a3b00; bor
 /* The header button goes first, so that the links and the language switch have room. */
 @media (max-width: 960px) { .header > .btn { display: none; } }
 @media (max-width: 800px) {
-  .hero, .footer-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
   :root { --header: 3.75rem; }
@@ -89,9 +91,17 @@ mark.todo { background: #ffd84d; color: #1c1c1c; border: 2px dashed #8a3b00; bor
   .header { gap: .4rem; padding: 0 .6rem; }
   .header .wordmark { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .lang-switch button { font-size: .8rem; padding: .25rem .5rem; }
+  /* Keeps the two calls to action on one row. */
+  .actions { gap: .5rem; }
+  .actions .btn, .actions .soon { padding: .65rem .8rem; font-size: .8rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* Gurmukhi has marks above and below the line: no tight line height or letter spacing. */
 h1:lang(pa), h2:lang(pa), h3:lang(pa), h4:lang(pa) { letter-spacing: 0; line-height: 1.35; }
-.hero h1:lang(pa) { font-size: clamp(2.6rem, 6.5vw, 6rem); line-height: 1.25; }
+.hero h1:lang(pa) { line-height: 1.35; }
+/* About 15.8em of Punjabi and 14.8em of English, with room to spare for other fonts. */
+@media (min-width: 700px) {
+  .hero h1 { font-size: min(6.3cqi, 5rem); }
+  .hero h1:lang(pa) { font-size: min(5.9cqi, 4.6rem); }
+}
