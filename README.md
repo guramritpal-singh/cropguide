@@ -48,7 +48,6 @@ Missing facts are written as `[[...]]` and shown highlighted. Do not publish unt
 
 | Placeholder | `business.js` | `public/privacy/` | `public/pa/privacy/` | `public/delete-account/` | `public/pa/delete-account/` | Total |
 | --- | --- | --- | --- | --- | --- | --- |
-| `[[CONTACT EMAIL]]` | 1 | 2 | 2 | 3 | 3 | 11 |
 | `[[POSTAL ADDRESS]]` | 1 | 2 | 2 | 0 | 0 | 5 |
 | `[[SERVER LOCATION]]` | 0 | 1 | 1 | 0 | 0 | 2 |
 | `[[EFFECTIVE DATE]]` | 0 | 1 | 1 | 0 | 0 | 2 |
@@ -60,7 +59,6 @@ Checklist:
 
 - [ ] Replace every placeholder above.
 - [ ] Punjabi site text is machine-drafted and needs a native reader (`src/data/content/pa.js`, and the same words in `index.html`).
-- [ ] **The email inside the button link.** On both delete-account pages, one of the three `[[CONTACT EMAIL]]` is inside `href="mailto:[[CONTACT EMAIL]]?subject=..."`. It is not highlighted on the page, so do not miss it. Then tap the button on a phone and check the address, subject and message. Tap "Email us" in the website's Contact section too.
 - [ ] The operator name should match the developer name shown on the Google Play listing, or the listing should make the link clear.
 - [ ] Confirm how long backups are really kept, and write that.
 - [ ] Confirm what the privacy pages say about retention: account, farm data, records and questions are kept until the account is deleted, and it is deleted within 30 days of a request. Check also what the server really does when a farmer deletes a crop in the app.

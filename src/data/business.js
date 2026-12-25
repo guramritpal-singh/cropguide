@@ -6,7 +6,7 @@ export const business = {
   name: 'Crop Guide',
   punjabiName: 'ਫ਼ਸਲ ਗਾਈਡ',
   operator: 'Guramritpal Deogan',
-  email: '[[CONTACT EMAIL]]',
+  email: 'contact@cropguide.app',
   address: '[[POSTAL ADDRESS]]',
   // Set to the app's Google Play address once it is published. While empty, the site says "Coming to Google Play".
   playUrl: '',
