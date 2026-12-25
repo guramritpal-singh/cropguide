@@ -36,7 +36,7 @@ npm run preview   # look at the built site
 
 The colours are written in both `src/styles.css` and `public/assets/site.css`; change both.
 
-**Screenshots:** put a file in `public/screens/` and set `screenshot` for that screen in `business.js`, for example `'screens/today.png'`. A screenshot must not show a real farmer's details.
+**Screenshots:** `public/screens/` holds one picture per screen and language, `pa-<name>.webp` and `en-<name>.webp` (540 x 1114, status bar cropped off), with the names listed in `business.js`. Replace a file to update a picture, and keep its alt text in the two content files true. A screenshot must not show a real farmer's details: the page says they come from a demo account.
 
 **Google Play:** when the app is published, set `playUrl` in `business.js`. Until then the site says "Coming to Google Play". Also change the sentence in the About section that says the app is not yet on Google Play (`about.status` in both content files).
 
