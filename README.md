@@ -42,7 +42,6 @@ Missing facts are written as `[[...]]` and shown highlighted. Do not publish unt
 
 | Placeholder | `business.js` | `public/privacy/` | `public/pa/privacy/` | `public/delete-account/` | `public/pa/delete-account/` | Total |
 | --- | --- | --- | --- | --- | --- | --- |
-| `[[OPERATOR NAME]]` | 1 | 2 | 2 | 1 | 1 | 7 |
 | `[[CONTACT EMAIL]]` | 1 | 2 | 2 | 3 | 3 | 11 |
 | `[[POSTAL ADDRESS]]` | 1 | 2 | 2 | 0 | 0 | 5 |
 | `[[SERVER LOCATION]]` | 0 | 1 | 1 | 0 | 0 | 2 |
